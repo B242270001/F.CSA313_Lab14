@@ -1,0 +1,21 @@
+name,email,age,country,role
+Мөнхбат Ганзул,user01@example.com,18,Mongolia,user
+Цэцэгмаа Төрболд,user02@example.com,79,Mongolia,admin
+Эрдэнэчимэг Баясгалан,user03@example.com,31,Mongolia,editor
+Хишигжаргал Сондор,user04@example.com,42,Mongolia,user
+Алтанхуяг Бүжин,user05@example.com,25,Mongolia,user
+Пүрэвсүрэн Ганчимэг,user06@example.com,56,Mongolia,editor
+Отгонбаяр Мишээл,user07@example.com,37,Mongolia,user
+Жаргалсайхан Удвал,user08@example.com,64,Mongolia,admin
+Ганхуяг Номиндарь,user09@example.com,29,Mongolia,user
+Дэлгэрмөрөн Тэнгис,user10@example.com,47,Mongolia,user
+Lucas Moreau,user11@example.com,33,France,editor
+Hana Novak,user12@example.com,22,Czechia,user
+Diego Alvarez,user13@example.com,51,Mexico,user
+Yuki Mori,user14@example.com,40,Japan,editor
+Nora Lind,user15@example.com,35,Sweden,user
+Arjun Mehta,user16@example.com,28,India,user
+Ella Novak,user17@example.com,60,Czechia,admin
+Tomas Silva,user18@example.com,44,Brazil,user
+Leah Brooks,user19@example.com,26,Canada,editor
+Omar Haddad,user20@example.com,38,Jordan,user
