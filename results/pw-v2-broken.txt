@@ -1,0 +1,29 @@
+
+Running 1 test using 1 worker
+
+  x  1 [chromium] › tests_pw\login.spec.ts:12:5 › id локатор — demo-v2.html (10.3s)
+
+
+  1) [chromium] › tests_pw\login.spec.ts:12:5 › id локатор — demo-v2.html ──────────────────────────
+
+    TimeoutError: locator.click: Timeout 10000ms exceeded.
+    Call log:
+      - waiting for locator('#loginBtn')
+
+        at C:\Users\Lenovo\Documents (Local)\Software Engineering\Subjects\F.CSA313 Программ хангамжийн чанарын баталгаа ба туршилт\Laboratory\lab14\F.CSA313_Lab14\tests_pw\login.spec.ts:14:35)
+        at C:\Users\Lenovo\Documents (Local)\Software Engineering\Subjects\F.CSA313 Программ хангамжийн чанарын баталгаа ба туршилт\Laboratory\lab14\F.CSA313_Lab14\node_modules\playwright\lib\worker\workerProcessEntry.js:1644:9)
+        at C:\Users\Lenovo\Documents (Local)\Software Engineering\Subjects\F.CSA313 Программ хангамжийн чанарын баталгаа ба туршилт\Laboratory\lab14\F.CSA313_Lab14\node_modules\playwright\lib\worker\workerProcessEntry.js:1133:11)
+        at C:\Users\Lenovo\Documents (Local)\Software Engineering\Subjects\F.CSA313 Программ хангамжийн чанарын баталгаа ба туршилт\Laboratory\lab14\F.CSA313_Lab14\node_modules\playwright\lib\worker\workerProcessEntry.js:1642:7)
+
+    Error Context: test-results\login-id-локатор-—-demo-v2-html-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\login-id-локатор-—-demo-v2-html-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\login-id-локатор-—-demo-v2-html-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › tests_pw\login.spec.ts:12:5 › id локатор — demo-v2.html ───────────────────────────

@@ -90,3 +90,33 @@ AI кодын одоогийн үйлдлийг (`a@b`, `@example.com`, `a@@b.co
 Лекц 14-ийн хэлснээр AI юуг "үнэн" гэж үзэх нь оролтоос бүрэн хамаардаг: кодоос үүсгэсэн тест нь
 regression-д тустай ч алдаа олохгүй, алдаа олохын тулд кодоос гадуурх эх сурвалж (спецификаци) хэрэгтэй.
 (`tests_ai_code_only/` нь `pyproject.toml`-ийн `testpaths`-д ороогүй — зассан кодын эсрэг унах нь хүлээгдэж буй.)
+
+---
+
+## Ажил 3: Self-healing ба семантик локатор
+
+Prompt ба AI-ийн хариулт: [`prompts/ajil3.md`](prompts/ajil3.md). Тест: [`tests_pw/login.spec.ts`](tests_pw/login.spec.ts).
+
+| Байдал | Команд | Үр дүн | Файл |
+|---|---|---|---|
+| `#loginBtn` → v1 | `npx playwright test` (зөвхөн starter тест) | 1 passed | `results/pw-v1.txt` |
+| `#loginBtn` → v2 | `DEMO=demo-v2.html npx playwright test` | **TimeoutError: locator.click: Timeout 10000ms exceeded** | `results/pw-v2-broken.txt` |
+| AI-ийн локатор → v2 | `npx playwright test -g self-healing` | 1 passed | `results/pw-v2-healed.txt` |
+| AI-ийн локатор → v1 | (нэмэлт туршилт) | TimeoutError | `results/pw-healed-on-v1.txt` |
+| `getByRole('button', { name: 'Нэвтрэх' })` → v1 | `npx playwright test -g семантик` | 1 passed | `results/pw-semantic-v1.txt` |
+| `getByRole(...)` → v2 | `DEMO=demo-v2.html npx playwright test -g семантик` | 1 passed | `results/pw-semantic-v2.txt` |
+
+**Эвдрэлийн мессеж:** v2-т `id="loginBtn"` атрибут устсан тул `locator('#loginBtn')` ямар ч элемент олоогүй,
+`actionTimeout` 10 секундын дараа `TimeoutError: locator.click` өгсөн.
+
+**AI-ийн санал:** `form.auth-form button[type="submit"]` (итгэлцэл "өндөр" — формын доторх цорын ганц submit товч).
+Би үүнийг v2 дээр ажиллуулж баталсан. Гэхдээ v1 дээр унадгийг илрүүлсэн тул тестийг v2-т тогтмол чиглүүлсэн.
+
+**Харьцуулалт.** Self-healing засвар нь эвдрэл гарсны ДАРАА шинэ DOM-д тааруулж локатор солих арга бөгөөд
+AI-ийн санал нь өгсөн DOM-д л үнэн: манай тохиолдолд засагдсан локатор v2-т ногоон боловч v1-д унасан,
+мөн `.auth-form` гэсэн дизайны классаас хамааралтай тул дараагийн өөрчлөлтөд дахин эвдэрч болно. Семантик
+локатор (`getByRole` + харагдах нэр) нь хэрэглэгчийн хардаг зүйлд (товчны үүрэг, "Нэвтрэх" текст) тулгуурласан
+тул id, класс, бүтэц өөрчлөгдсөн ч v1, v2 хоёуланд өөрчлөлтгүй ногоон байсан. Self-healing нь олон мянган хуучин
+тесттэй, хурдан эмчилгээ хэрэгтэй legacy suite-д ашигтай, харин шинээр бичих тестэд семантик локатор (эсвэл
+`data-testid`) илүү зөв. Тиймээс "урьдчилан сэргийлэлт > эмчилгээ" гэдэгтэй санал нийлнэ: эвдрэхгүй локатор бичих
+нь эвдэрсэн локаторыг AI-аар засуулж, засвар бүрийг хүнээр шалгуулахаас хямд бөгөөд найдвартай.

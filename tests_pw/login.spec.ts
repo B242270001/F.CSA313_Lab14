@@ -14,5 +14,17 @@ test(`id локатор — ${DEMO}`, async ({ page }) => {
   await page.locator('#loginBtn').click();
 });
 
-// TODO Ажил 3: AI-ийн санал болгосон (self-healing) локатортой тест
-// TODO Ажил 3: getByRole('button', { name: 'Нэвтрэх' }) семантик локатортой тест
+// Ажил 3: AI-ийн санал болгосон (self-healing) локатор — prompts/ajil3.md
+// demo-v2.html-ийн DOM-д #loginBtn алга болсон тул AI бүтцэд суурилсан CSS локатор санал болгосон.
+// Энэ засвар ЗӨВХӨН v2-ын DOM-д зориулагдсан (v1-д .auth-form байхгүй тул унадаг —
+// results/pw-healed-on-v1.txt), тиймээс хуудсыг v2 гэж тогтмол заав.
+test('self-healing локатор (AI) — demo-v2.html', async ({ page }) => {
+  await page.goto(pageUrl('demo-v2.html'));
+  await page.locator('form.auth-form button[type="submit"]').click();
+});
+
+// Ажил 3: семантик локатор — хэрэглэгчийн харж буй үүрэг (role) ба нэрээр олно
+test(`семантик локатор — ${DEMO}`, async ({ page }) => {
+  await page.goto(pageUrl(DEMO));
+  await page.getByRole('button', { name: 'Нэвтрэх' }).click();
+});
