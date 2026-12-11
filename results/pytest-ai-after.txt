@@ -1,0 +1,37 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Lenovo\Documents (Local)\Software Engineering\Subjects\F.CSA313 Программ хангамжийн чанарын баталгаа ба туршилт\Laboratory\lab14\F.CSA313_Lab14\venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Lenovo\Documents (Local)\Software Engineering\Subjects\F.CSA313 Программ хангамжийн чанарын баталгаа ба туршилт\Laboratory\lab14\F.CSA313_Lab14
+configfile: pyproject.toml
+collecting ... collected 28 items
+
+tests_ai/test_validators.py::test_valid_emails_accepted[user@example.com] PASSED [  3%]
+tests_ai/test_validators.py::test_valid_emails_accepted[a@b.co] PASSED   [  7%]
+tests_ai/test_validators.py::test_valid_emails_accepted[first.last@mail.example.mn] PASSED [ 10%]
+tests_ai/test_validators.py::test_valid_emails_accepted[user@test.com.mn] PASSED [ 14%]
+tests_ai/test_validators.py::test_email_without_at_rejected PASSED       [ 17%]
+tests_ai/test_validators.py::test_email_with_multiple_at_rejected[a@@b.com] PASSED [ 21%]
+tests_ai/test_validators.py::test_email_with_multiple_at_rejected[a@b@c.com] PASSED [ 25%]
+tests_ai/test_validators.py::test_email_domain_without_dot_rejected[user@localhost] PASSED [ 28%]
+tests_ai/test_validators.py::test_email_domain_without_dot_rejected[a@b] PASSED [ 32%]
+tests_ai/test_validators.py::test_email_dot_only_before_at_rejected PASSED [ 35%]
+tests_ai/test_validators.py::test_email_domain_starting_with_dot_follows_spec_rule_2 PASSED [ 39%]
+tests_ai/test_validators.py::test_email_empty_local_part_rejected PASSED [ 42%]
+tests_ai/test_validators.py::test_email_test_domain_rejected PASSED      [ 46%]
+tests_ai/test_validators.py::test_email_test_domain_uppercase_rejected PASSED [ 50%]
+tests_ai/test_validators.py::test_empty_string_rejected PASSED           [ 53%]
+tests_ai/test_validators.py::test_short_password_is_weak[] PASSED        [ 57%]
+tests_ai/test_validators.py::test_short_password_is_weak[a1] PASSED      [ 60%]
+tests_ai/test_validators.py::test_short_password_is_weak[abc123] PASSED  [ 64%]
+tests_ai/test_validators.py::test_short_password_is_weak[abcd123] PASSED [ 67%]
+tests_ai/test_validators.py::test_seven_chars_with_digit_and_letter_is_weak PASSED [ 71%]
+tests_ai/test_validators.py::test_long_password_missing_digit_or_letter_is_medium[abcdefgh] PASSED [ 75%]
+tests_ai/test_validators.py::test_long_password_missing_digit_or_letter_is_medium[12345678] PASSED [ 78%]
+tests_ai/test_validators.py::test_long_password_missing_digit_or_letter_is_medium[ABCDEFGHIJ] PASSED [ 82%]
+tests_ai/test_validators.py::test_long_password_missing_digit_or_letter_is_medium[!!!!!!!!] PASSED [ 85%]
+tests_ai/test_validators.py::test_long_password_with_digit_and_letter_is_strong[abcdefg1] PASSED [ 89%]
+tests_ai/test_validators.py::test_long_password_with_digit_and_letter_is_strong[1234567a] PASSED [ 92%]
+tests_ai/test_validators.py::test_long_password_with_digit_and_letter_is_strong[Passw0rd!] PASSED [ 96%]
+tests_ai/test_validators.py::test_long_password_with_digit_and_letter_is_strong[\u043d\u0443\u0443\u0446\u04af\u043312] PASSED [100%]
+
+============================= 28 passed in 0.12s ==============================

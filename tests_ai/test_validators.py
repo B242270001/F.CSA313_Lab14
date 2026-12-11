@@ -41,9 +41,12 @@ def test_email_dot_only_before_at_rejected():
     assert is_valid_email("first.last@localhost") is False
 
 
-def test_email_domain_starting_with_dot_rejected():
-    # "a@.com": домэйн хэсэг "." -ээр эхэлсэн, нэр нь хоосон
-    assert is_valid_email("a@.com") is False
+def test_email_domain_starting_with_dot_follows_spec_rule_2():
+    # "a@.com": СПЕЦИФИКАЦИ ТОДОРХОЙГҮЙ. AI анх False гэж хүлээсэн (домэйны нэр хоосон).
+    # Шийдвэр: спецификацийн 2-р дүрмийг ҮГЧЛЭН мөрдөнө — '@'-ийн дараа '.' байгаа тул
+    # 1-4 дүрэм бүгд биелнэ → True. Домэйны бүтцийн шалгалт спецификацид байхгүй
+    # (README-ийн "Тодруулах асуулт"-д бүртгэв).
+    assert is_valid_email("a@.com") is True
 
 
 # Дүрэм 3: '@'-ийн өмнөх хэсэг хоосон биш

@@ -1,0 +1,22 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Lenovo\Documents (Local)\Software Engineering\Subjects\F.CSA313 Программ хангамжийн чанарын баталгаа ба туршилт\Laboratory\lab14\F.CSA313_Lab14\venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Lenovo\Documents (Local)\Software Engineering\Subjects\F.CSA313 Программ хангамжийн чанарын баталгаа ба туршилт\Laboratory\lab14\F.CSA313_Lab14
+configfile: pyproject.toml
+collecting ... collected 13 items
+
+tests_ai_code_only/test_validators_code_only.py::test_strings_with_at_sign_are_valid[user@example.com] PASSED [  7%]
+tests_ai_code_only/test_validators_code_only.py::test_strings_with_at_sign_are_valid[a@b] PASSED [ 15%]
+tests_ai_code_only/test_validators_code_only.py::test_strings_with_at_sign_are_valid[@example.com] PASSED [ 23%]
+tests_ai_code_only/test_validators_code_only.py::test_strings_with_at_sign_are_valid[a@@b.com] PASSED [ 30%]
+tests_ai_code_only/test_validators_code_only.py::test_strings_with_at_sign_are_valid[a@.com] PASSED [ 38%]
+tests_ai_code_only/test_validators_code_only.py::test_string_without_at_sign_is_invalid PASSED [ 46%]
+tests_ai_code_only/test_validators_code_only.py::test_test_com_domain_is_rejected PASSED [ 53%]
+tests_ai_code_only/test_validators_code_only.py::test_uppercase_test_com_is_accepted PASSED [ 61%]
+tests_ai_code_only/test_validators_code_only.py::test_password_strength[-weak] PASSED [ 69%]
+tests_ai_code_only/test_validators_code_only.py::test_password_strength[abc1234-weak] PASSED [ 76%]
+tests_ai_code_only/test_validators_code_only.py::test_password_strength[abcdefgh-medium] PASSED [ 84%]
+tests_ai_code_only/test_validators_code_only.py::test_password_strength[12345678-medium] PASSED [ 92%]
+tests_ai_code_only/test_validators_code_only.py::test_password_strength[abcdefg1-strong] PASSED [100%]
+
+============================= 13 passed in 0.12s ==============================
