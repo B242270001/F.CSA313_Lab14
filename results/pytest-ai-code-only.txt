@@ -1,22 +1,46 @@
 ============================= test session starts =============================
 platform win32 -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Lenovo\Documents (Local)\Software Engineering\Subjects\F.CSA313 Программ хангамжийн чанарын баталгаа ба туршилт\Laboratory\lab14\F.CSA313_Lab14\venv\Scripts\python.exe
 cachedir: .pytest_cache
-rootdir: C:\Users\Lenovo\Documents (Local)\Software Engineering\Subjects\F.CSA313 Программ хангамжийн чанарын баталгаа ба туршилт\Laboratory\lab14\F.CSA313_Lab14
+rootdir: C:\Users\Lenovo\AppData\Local\Temp\claude\s\897413637752\scratchpad\codeonly
 configfile: pyproject.toml
-collecting ... collected 13 items
+collecting ... collected 37 items
 
-tests_ai_code_only/test_validators_code_only.py::test_strings_with_at_sign_are_valid[user@example.com] PASSED [  7%]
-tests_ai_code_only/test_validators_code_only.py::test_strings_with_at_sign_are_valid[a@b] PASSED [ 15%]
-tests_ai_code_only/test_validators_code_only.py::test_strings_with_at_sign_are_valid[@example.com] PASSED [ 23%]
-tests_ai_code_only/test_validators_code_only.py::test_strings_with_at_sign_are_valid[a@@b.com] PASSED [ 30%]
-tests_ai_code_only/test_validators_code_only.py::test_strings_with_at_sign_are_valid[a@.com] PASSED [ 38%]
-tests_ai_code_only/test_validators_code_only.py::test_string_without_at_sign_is_invalid PASSED [ 46%]
-tests_ai_code_only/test_validators_code_only.py::test_test_com_domain_is_rejected PASSED [ 53%]
-tests_ai_code_only/test_validators_code_only.py::test_uppercase_test_com_is_accepted PASSED [ 61%]
-tests_ai_code_only/test_validators_code_only.py::test_password_strength[-weak] PASSED [ 69%]
-tests_ai_code_only/test_validators_code_only.py::test_password_strength[abc1234-weak] PASSED [ 76%]
-tests_ai_code_only/test_validators_code_only.py::test_password_strength[abcdefgh-medium] PASSED [ 84%]
-tests_ai_code_only/test_validators_code_only.py::test_password_strength[12345678-medium] PASSED [ 92%]
-tests_ai_code_only/test_validators_code_only.py::test_password_strength[abcdefg1-strong] PASSED [100%]
+tests_ai_code_only/test_validators_code_only.py::test_valid_email_returns_true[user@example.com] PASSED [  2%]
+tests_ai_code_only/test_validators_code_only.py::test_valid_email_returns_true[first.last@must.edu.mn] PASSED [  5%]
+tests_ai_code_only/test_validators_code_only.py::test_valid_email_returns_true[user+tag@gmail.com] PASSED [  8%]
+tests_ai_code_only/test_validators_code_only.py::test_email_without_at_returns_false[] PASSED [ 10%]
+tests_ai_code_only/test_validators_code_only.py::test_email_without_at_returns_false[userexample.com] PASSED [ 13%]
+tests_ai_code_only/test_validators_code_only.py::test_email_without_at_returns_false[test.com] PASSED [ 16%]
+tests_ai_code_only/test_validators_code_only.py::test_blocked_domain_returns_false[user@test.com] PASSED [ 18%]
+tests_ai_code_only/test_validators_code_only.py::test_blocked_domain_returns_false[@test.com] PASSED [ 21%]
+tests_ai_code_only/test_validators_code_only.py::test_domain_similar_to_blocked_returns_true[user@test.com.mn] PASSED [ 24%]
+tests_ai_code_only/test_validators_code_only.py::test_domain_similar_to_blocked_returns_true[user@mytest.com] PASSED [ 27%]
+tests_ai_code_only/test_validators_code_only.py::test_domain_similar_to_blocked_returns_true[user@mail.test.com] PASSED [ 29%]
+tests_ai_code_only/test_validators_code_only.py::test_domain_similar_to_blocked_returns_true[user@test.co] PASSED [ 32%]
+tests_ai_code_only/test_validators_code_only.py::test_current_behavior_accepts_malformed_email[@] PASSED [ 35%]
+tests_ai_code_only/test_validators_code_only.py::test_current_behavior_accepts_malformed_email[user@] PASSED [ 37%]
+tests_ai_code_only/test_validators_code_only.py::test_current_behavior_accepts_malformed_email[@example.com] PASSED [ 40%]
+tests_ai_code_only/test_validators_code_only.py::test_current_behavior_accepts_malformed_email[a@@b.com] PASSED [ 43%]
+tests_ai_code_only/test_validators_code_only.py::test_current_behavior_accepts_malformed_email[user@TEST.COM] PASSED [ 45%]
+tests_ai_code_only/test_validators_code_only.py::test_short_password_is_weak[] PASSED [ 48%]
+tests_ai_code_only/test_validators_code_only.py::test_short_password_is_weak[a] PASSED [ 51%]
+tests_ai_code_only/test_validators_code_only.py::test_short_password_is_weak[abc123] PASSED [ 54%]
+tests_ai_code_only/test_validators_code_only.py::test_short_password_is_weak[abcdefg] PASSED [ 56%]
+tests_ai_code_only/test_validators_code_only.py::test_short_password_is_weak[1234567] PASSED [ 59%]
+tests_ai_code_only/test_validators_code_only.py::test_short_password_is_weak[abcd123] PASSED [ 62%]
+tests_ai_code_only/test_validators_code_only.py::test_long_password_missing_letter_or_digit_is_medium[abcdefgh] PASSED [ 64%]
+tests_ai_code_only/test_validators_code_only.py::test_long_password_missing_letter_or_digit_is_medium[12345678] PASSED [ 67%]
+tests_ai_code_only/test_validators_code_only.py::test_long_password_missing_letter_or_digit_is_medium[!@#$%^&*] PASSED [ 70%]
+tests_ai_code_only/test_validators_code_only.py::test_long_password_missing_letter_or_digit_is_medium[        ] PASSED [ 72%]
+tests_ai_code_only/test_validators_code_only.py::test_long_password_missing_letter_or_digit_is_medium[abcdefg!] PASSED [ 75%]
+tests_ai_code_only/test_validators_code_only.py::test_long_password_missing_letter_or_digit_is_medium[1234567!] PASSED [ 78%]
+tests_ai_code_only/test_validators_code_only.py::test_long_password_with_letter_and_digit_is_strong[abcdefg1] PASSED [ 81%]
+tests_ai_code_only/test_validators_code_only.py::test_long_password_with_letter_and_digit_is_strong[1234567a] PASSED [ 83%]
+tests_ai_code_only/test_validators_code_only.py::test_long_password_with_letter_and_digit_is_strong[Passw0rd!] PASSED [ 86%]
+tests_ai_code_only/test_validators_code_only.py::test_long_password_with_letter_and_digit_is_strong[\u043d\u0443\u0443\u0446\u04af\u0433123] PASSED [ 89%]
+tests_ai_code_only/test_validators_code_only.py::test_long_password_with_letter_and_digit_is_strong[a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1] PASSED [ 91%]
+tests_ai_code_only/test_validators_code_only.py::test_length_boundary[abcde12-weak] PASSED [ 94%]
+tests_ai_code_only/test_validators_code_only.py::test_length_boundary[abcdef12-strong] PASSED [ 97%]
+tests_ai_code_only/test_validators_code_only.py::test_length_boundary[abcdefg12-strong] PASSED [100%]
 
-============================= 13 passed in 0.12s ==============================
+============================= 37 passed in 0.14s ==============================
